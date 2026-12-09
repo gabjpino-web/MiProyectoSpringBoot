@@ -1,56 +1,160 @@
-1. entrar al proyecto.
-2. inicializamos git: 
+
+1. INICIALIZAR Y CONFIGURAR EL REPOSITORIO:
 git init
+# Inicializa un repositorio Git local en la carpeta actual.
 
-3. Añadimos los archivos
-git add .
-
-4. Creamos el primer commit
-git commit -m"Primer commit"
-
-
-5. Ahora vamos a GitHub y creamos un repositorio en GitHub.
-- No marcar ADD a readme fle porque ya tenemos nuestro propio local.
-
-6. Enlazar tu proyecto local con GitHub:
-
-GitHub te proporcionara una url parecida a esta:
-
-https...…
-
-Vuelve a la terminal y ejecuta:
-git remote add origin https....
-
-
-7. Comprobar que está conectado:
-git remote -v 
-
-
-8. Subir mi proyectoa GitHub, primero asegúrate de que tu rama se llama main
-git Branch -M main
-
-
-9.Después subes el proyecto:
-git push -u origin main
-
-# 1. Inicializar Git
-git init
-
-# 2. Añadir archivos
-git add .
-
-# 3. Crear commit
-git commit -m "Primer commit"
-
-# 4. Conectar con GitHub
 git remote add origin URL_DEL_REPOSITORIO
+# Conecta el repositorio local con el repositorio remoto de GitHub.
 
-# 5. Establecer la rama principal
+git remote -v
+# Muestra las URL de los repositorios remotos configurados.
+
+
+2. CONSULTAR EL ESTADO DEL REPOSITORIO
+git status
+# Muestra los archivos modificados, eliminados, nuevos y preparados para commit.
+
+git log
+# Muestra el historial de commits realizados.
+
+git branch
+# Muestra las ramas locales existentes.
+
+
+3. ANAIADIR ARCHIVOS Y PREPARAR CAMBIOS
+git add .
+# Añade todos los cambios de la carpeta actual al área de preparación (staging).
+
+git add nombre_archivo.txt
+# Añade un archivo concreto al área de preparación.
+
+git restore --staged nombre_archivo.txt
+# Quita un archivo del área de preparación sin eliminar sus cambios.
+
+
+4. CREAR COMMITS
+git commit -m "Mensaje"
+# Guarda los cambios preparados en un nuevo commit con un mensaje descriptivo.
+
+5. CONECTAR Y SUBIR CAMBIOS A GITHUB
 git branch -M main
+# Cambia el nombre de la rama actual a main.
 
-# 6. Subir a GitHub
 git push -u origin main
+# Sube la rama main a GitHub y configura su seguimiento remoto (upstream).
 
+git push
+# Sube los nuevos commits a la rama remota configurada.
 
---Y si tarbajas desde otro ordenador o alguien ha subido cambios a GitHub:
 git pull
+# Descarga e integra los cambios del repositorio remoto en la rama actual.
+
+git fetch
+# Descarga los cambios remotos sin integrarlos todavía en tu rama local.
+
+
+6. ELIMINAR Y RECUPERAR CAMBIOS
+git restore nombre_archivo.txt
+# Descarta las modificaciones locales no preparadas de un archivo.
+
+git rm nombre_archivo.txt
+# Elimina un archivo y prepara su eliminación para el próximo commit.
+
+git rm --cached nombre_archivo.txt
+# Deja de controlar un archivo con Git, pero lo conserva en tu ordenador.
+
+
+7. CONSULTAR Y GESTIONAR RAMAS
+git branch nueva-rama
+# Crea una nueva rama.
+
+git switch nueva-rama
+# Cambia a la rama indicada.
+
+git switch -c nueva-rama
+# Crea una rama nueva y cambia a ella.
+
+git merge nueva-rama
+# Integra los cambios de otra rama en la rama actual.
+
+
+8. COMANDOS PARA DESHACER OPERACIONES
+git reset --soft HEAD~1
+# Deshace el último commit, pero mantiene los cambios preparados.
+
+git reset --mixed HEAD~1
+# Deshace el último commit y deja los cambios sin preparar.
+
+git revert HASH_COMMIT
+# Crea un nuevo commit que revierte los cambios de otro commit.
+
+
+-------------------------------------------------------------
+-------------------------------------------------------------
+FLUJO HABITUAL DE TRABAJO:
+git status
+# Comprueba el estado del proyecto.
+
+git add .
+# Prepara los cambios.
+
+git commit -m "Descripción de los cambios"
+# Guarda una nueva versión en el historial.
+
+git push
+# Sube los commits a GitHub.
+----------------------------------------------------------------
+----------------------------------------------------------------
+CREACIÓN DE LA RAMA DEVELOP:
+
+git switch -c develop
+# Crea la rama develop y cambia automáticamente a ella.
+
+git branch
+# Muestra las ramas locales existentes.
+# El asterisco indica la rama en la que estamos trabajando.
+
+2. SUBIR DEVELOP A GITHUB:
+git push -u origin develop
+# Crea la rama develop en GitHub y configura su seguimiento remoto.
+
+3.TRABAJAR EN DEVELOP:
+git switch develop
+# Cambia a la rama develop.
+
+git status
+# Comprueba el estado de los archivos.
+
+git add .
+# Prepara todos los cambios realizados.
+
+git commit -m "Añadir nuevo controlador"
+# Guarda los cambios en el historial de develop.
+
+git push
+# Sube los cambios de develop a GitHub.
+
+4.  PASAR LOS CAMBIOS DE DEVELOP A MAIN
+Cuando hemos terminado de desarrollar y probar una funcionalidad, podemos integrarla en main.
+
+Primero cambiamos a main:
+git switch main
+# Cambia de la rama develop a la rama main.
+
+Actualizamos main por si existen cambios remotos:
+git pull
+# Descarga e integra los cambios de la rama remota main.
+
+Integramos los cambios de develop:
+git merge develop
+# Fusiona los cambios de develop en la rama actual (main).
+Subimos la nueva versión a GitHub:
+git push
+# Sube los cambios integrados de main a GitHub.
+
+
+5. VOLVER A DEVELOP PARA SEGUIR TRABAJANDO
+Una vez actualizada main, volvemos a develop:
+
+git switch develop
+# Cambia nuevamente a la rama de desarrollo.
