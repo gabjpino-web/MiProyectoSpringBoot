@@ -1,0 +1,56 @@
+1. entrar al proyecto.
+2. inicializamos git: 
+git init
+
+3. Añadimos los archivos
+git add .
+
+4. Creamos el primer commit
+git commit -m"Primer commit"
+
+
+5. Ahora vamos a GitHub y creamos un repositorio en GitHub.
+- No marcar ADD a readme fle porque ya tenemos nuestro propio local.
+
+6. Enlazar tu proyecto local con GitHub:
+
+GitHub te proporcionara una url parecida a esta:
+
+https...…
+
+Vuelve a la terminal y ejecuta:
+git remote add origin https....
+
+
+7. Comprobar que está conectado:
+git remote -v 
+
+
+8. Subir mi proyectoa GitHub, primero asegúrate de que tu rama se llama main
+git Branch -M main
+
+
+9.Después subes el proyecto:
+git push -u origin main
+
+# 1. Inicializar Git
+git init
+
+# 2. Añadir archivos
+git add .
+
+# 3. Crear commit
+git commit -m "Primer commit"
+
+# 4. Conectar con GitHub
+git remote add origin URL_DEL_REPOSITORIO
+
+# 5. Establecer la rama principal
+git branch -M main
+
+# 6. Subir a GitHub
+git push -u origin main
+
+
+--Y si tarbajas desde otro ordenador o alguien ha subido cambios a GitHub:
+git pull
